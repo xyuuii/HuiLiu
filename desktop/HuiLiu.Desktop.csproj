@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>HuiLiu.Desktop</AssemblyName>
+    <RootNamespace>HuiLiu</RootNamespace>
+    <TargetFramework>net48</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>10.0</LangVersion>
+    <Version>1.4.0</Version>
+    <AssemblyTitle>汇流</AssemblyTitle>
+    <Product>HuiLiu Desktop</Product>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <DebugType>none</DebugType>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>../build/HuiLiu.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.Extensions" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3537.50" GeneratePathProperty="true" />
+  </ItemGroup>
+  <Target Name="ShipClient" AfterTargets="Build">
+    <ItemGroup>
+      <ClientFiles Include="$(TargetPath);$(TargetPath).config;$(TargetDir)Microsoft.Web.WebView2.Core.dll;$(TargetDir)Microsoft.Web.WebView2.WinForms.dll;$(PkgMicrosoft_Web_WebView2)/runtimes/win-x64/native/WebView2Loader.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ClientFiles)" DestinationFolder="$(MSBuildProjectDirectory)/../build/client/" />
+    <Copy SourceFiles="$(PkgMicrosoft_Web_WebView2)/LICENSE.txt" DestinationFiles="$(MSBuildProjectDirectory)/../build/notices/WebView2-LICENSE.txt" />
+  </Target>
+</Project>
